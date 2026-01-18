@@ -1,0 +1,3 @@
+# BookingTicket - Premium Event Experience 🎫
+
+BookingTicket adalah platform booking tiket event premium yang dibangun dengan vanilla JavaScript, menampilkan sistem tiket digital dengan barcode profesional, integrasi payment gateway (Midtrans & Xendit), AI recommendations, loyalty program, live chat support, virtual venue preview, geolocation check-in, social community feed, gamification system dengan badge achievements, multi-language support (5 bahasa), dark/light theme toggle, dan berbagai fitur advanced lainnya untuk memberikan pengalaman event booking yang luar biasa.

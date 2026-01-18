@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookingTicket - Premium Event Experience</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='14' fill='%236366f1'/%3E%3Cpath d='M8 11h16c0.8 0 1.5 0.7 1.5 1.5v7c0 0.8-0.7 1.5-1.5 1.5H8c-0.8 0-1.5-0.7-1.5-1.5v-7c0-0.8 0.7-1.5 1.5-1.5z' fill='white' opacity='0.9'/%3E%3Ccircle cx='12' cy='16' r='1' fill='%236366f1'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%236366f1'/%3E%3Ccircle cx='20' cy='16' r='1' fill='%236366f1'/%3E%3Cpath d='M16 6l-1.5 4h2l-0.5 3 1.5-4h-2l0.5-3z' fill='white' opacity='0.8'/%3E%3C/svg%3E">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='180' height='180' rx='40' fill='%236366f1'/%3E%3Cpath d='M45 62h90c4.5 0 8 3.5 8 8v40c0 4.5-3.5 8-8 8H45c-4.5 0-8-3.5-8-8V70c0-4.5 3.5-8 8-8z' fill='white' opacity='0.9'/%3E%3Ccircle cx='65' cy='90' r='6' fill='%236366f1'/%3E%3Ccircle cx='90' cy='90' r='6' fill='%236366f1'/%3E%3Ccircle cx='115' cy='90' r='6' fill='%236366f1'/%3E%3Cpath d='M90 30l-8 24h12l-4 16 8-24h-12l4-16z' fill='white' opacity='0.8'/%3E%3C/svg%3E">
+    
+    <!-- Meta tags for better SEO -->
+    <meta name="description" content="BookingTicket - Premium event booking platform with secure payments and professional barcode tickets. Book concerts, sports, theater shows and exclusive events.">
+    <meta name="keywords" content="event booking, ticket booking, concerts, sports, theater, premium events, secure payment, barcode tickets">
+    <meta name="author" content="BookingTicket">
+    
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="BookingTicket - Premium Event Experience">
+    <meta property="og:description" content="Book tickets for amazing events with secure payments and professional barcode tickets.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+    
+    <!-- Twitter Card tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BookingTicket - Premium Event Experience">
+    <meta name="twitter:description" content="Book tickets for amazing events with secure payments and professional barcode tickets.">
+    <meta name="twitter:image" content="">
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="msapplication-TileColor" content="#6366f1">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/advanced-features.css">
+    <link rel="stylesheet" href="styles/enhanced-features.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Barcode Generation -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    
+    <!-- QR Scanner (still needed for barcode scanning) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qr-scanner/1.4.2/qr-scanner.umd.min.js"></script>
+    
+    <!-- Payment Gateways -->
+    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-YOUR_CLIENT_KEY"></script>
+    <script src="https://js.xendit.co/v1/xendit.min.js" data-public-key="xnd_public_development_YOUR_PUBLIC_KEY"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer circle -->
+                        <circle cx="20" cy="20" r="18" fill="#6366f1" stroke="white" stroke-width="2"/>
+                        <!-- Ticket icon -->
+                        <path d="M12 14h16c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2z" fill="white" opacity="0.9"/>
+                        <!-- Ticket perforation -->
+                        <circle cx="16" cy="20" r="1.5" fill="#6366f1"/>
+                        <circle cx="20" cy="20" r="1.5" fill="#6366f1"/>
+                        <circle cx="24" cy="20" r="1.5" fill="#6366f1"/>
+                        <!-- Lightning bolt for premium -->
+                        <path d="M20 8l-2 6h3l-1 4 2-6h-3l1-4z" fill="white" opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">BookingTicket</span>
+                    <span class="brand-tagline">Premium Events</span>
+                </div>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <!-- Primary Navigation -->
+                <div class="nav-primary">
+                    <a href="#" class="nav-link" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Discover</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="events">
+                        <i class="fas fa-calendar-star"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="#" class="nav-link auth-required" data-page="tickets">
+                        <i class="fas fa-ticket-simple"></i>
+                        <span>My Tickets</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="favorites">
+                        <i class="fas fa-heart"></i>
+                        <span>Favorites</span>
+                    </a>
+                </div>
+
+                <!-- Secondary Navigation -->
+                <div class="nav-secondary">
+                    <div class="nav-dropdown">
+                        <button class="nav-dropdown-btn">
+                            <i class="fas fa-ellipsis-h"></i>
+                            <span>More</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="nav-dropdown-menu">
+                            <a href="#" class="nav-link" data-page="calendar">
+                                <i class="fas fa-calendar-week"></i>
+                                <span>Calendar</span>
+                            </a>
+                            <a href="#" class="nav-link" data-page="rewards">
+                                <i class="fas fa-trophy"></i>
+                                <span>Rewards</span>
+                            </a>
+                            <a href="#" class="nav-link" data-page="reviews">
+                                <i class="fas fa-star"></i>
+                                <span>Reviews</span>
+                            </a>
+                            <a href="#" class="nav-link auth-required" data-page="scan">
+                                <i class="fas fa-qrcode"></i>
+                                <span>Scan Tickets</span>
+                            </a>
+                            <a href="#" class="nav-link" data-page="organizer">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Organizer</span>
+                            </a>
+                            <a href="#" class="nav-link" data-page="social">
+                                <i class="fas fa-users"></i>
+                                <span>Community</span>
+                            </a>
+                            <a href="#" class="nav-link" data-page="badges">
+                                <i class="fas fa-medal"></i>
+                                <span>Badges</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="nav-link notifications-link" data-page="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                    </a>
+                </div>
+
+                <!-- Authentication -->
+                <div class="nav-auth">
+                    <a href="#" class="nav-link guest-only" data-page="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Sign In</span>
+                    </a>
+                    <a href="#" class="nav-link guest-only" data-page="register">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Join Now</span>
+                    </a>
+                    <div class="user-menu auth-required">
+                        <button class="user-btn" id="userBtn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" data-page="profile">
+                                <i class="fas fa-user-edit"></i>
+                                Profile
+                            </a>
+                            <a href="#" data-page="history">
+                                <i class="fas fa-history"></i>
+                                Booking History
+                            </a>
+                            <a href="#" data-page="settings">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                            <a href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page" id="homePage">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-logo">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge> 
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <!-- Outer circle with glow -->
+                            <circle cx="60" cy="60" r="55" fill="white" stroke="rgba(255,255,255,0.3)" stroke-width="2" filter="url(#glow)"/>
+                            <!-- Inner circle -->
+                            <circle cx="60" cy="60" r="45" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <!-- Main ticket shape -->
+                            <rect x="25" y="35" width="70" height="50" rx="8" fill="#6366f1" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            <!-- Ticket perforations -->
+                            <circle cx="35" cy="60" r="4" fill="white"/>
+                            <circle cx="50" cy="60" r="4" fill="white"/>
+                            <circle cx="65" cy="60" r="4" fill="white"/>
+                            <circle cx="80" cy="60" r="4" fill="white"/>
+                            <!-- Premium star -->
+                            <path d="M60 20l4 12h12l-10 8 4 12-10-8-10 8 4-12-10-8h12z" fill="white" stroke="rgba(99,102,241,0.4)" stroke-width="1"/>
+                            <!-- Decorative elements -->
+                            <circle cx="30" cy="30" r="2" fill="rgba(255,255,255,0.6)"/>
+                            <circle cx="90" cy="30" r="2" fill="rgba(255,255,255,0.6)"/>
+                            <circle cx="30" cy="90" r="2" fill="rgba(255,255,255,0.6)"/>
+                            <circle cx="90" cy="90" r="2" fill="rgba(255,255,255,0.6)"/>
+                        </svg>
+                    </div>
+                    <h1>Experience Live Events Like Never Before</h1>
+                    <p>Discover amazing concerts, sports, theater shows and exclusive events. Book your tickets instantly with secure QR codes.</p>
+                    <button class="btn btn-primary" data-page="events">
+                        <i class="fas fa-rocket"></i>
+                        Explore Events
+                    </button>
+                </div>
+            </section>
+            
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalEvents">1000+</h3>
+                                <p>Events Available</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalUsers">50K+</h3>
+                                <p>Happy Customers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-ticket-simple"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalTickets">100K+</h3>
+                                <p>Tickets Sold</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="rating">4.9</h3>
+                                <p>Average Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="featured-events">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>
+                            <i class="fas fa-star"></i>
+                            Featured Events
+                        </h1>
+                    </div>
+                    <div class="events-grid" id="featuredEvents">
+                        <!-- Featured events will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Favorites Page -->
+        <div class="page" id="favoritesPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-heart"></i>
+                        My Favorites
+                    </h1>
+                </div>
+                <div class="favorites-container" id="favoritesContainer">
+                    <!-- Favorite events will be loaded here -->
+                </div>
+                <div class="empty-state" id="favoritesEmpty" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>No favorites yet</h3>
+                    <p>Start adding events to your favorites to see them here!</p>
+                    <button class="btn btn-primary" data-page="events">
+                        <i class="fas fa-search"></i>
+                        Browse Events
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div class="page" id="notificationsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-bell"></i>
+                        Notifications & Alerts
+                    </h1>
+                    <div class="notification-controls">
+                        <button class="btn btn-secondary" id="markAllReadBtn">
+                            <i class="fas fa-check-double"></i>
+                            Mark All Read
+                        </button>
+                        <button class="btn btn-outline" id="clearNotificationsBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="notifications-container" id="notificationsContainer">
+                    <!-- Notifications will be loaded here -->
+                </div>
+                <div class="empty-state" id="notificationsEmpty" style="display: none;">
+                    <i class="fas fa-bell-slash"></i>
+                    <h3>No notifications</h3>
+                    <p>You're all caught up! We'll notify you about upcoming events and booking updates.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profilePage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-user-edit"></i>
+                        My Profile
+                    </h1>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-group">
+                                <label for="profileName">Full Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email Address</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">Phone Number</label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+                            <div class="form-group">
+                                <label for="profileBio">Bio</label>
+                                <textarea id="profileBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileLocation">Location</label>
+                                <input type="text" id="profileLocation" placeholder="City, Country">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </form>
+                    </div>
+                    <div class="profile-stats">
+                        <h3>Your Stats</h3>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span class="stat-label">Events Attended:</span>
+                                <span class="stat-value" id="userEventsAttended">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Spent:</span>
+                                <span class="stat-value" id="userTotalSpent">$0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Favorite Category:</span>
+                                <span class="stat-value" id="userFavoriteCategory">Music</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Member Since:</span>
+                                <span class="stat-value" id="userMemberSince">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking History Page -->
+        <div class="page" id="historyPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-history"></i>
+                        Booking History
+                    </h1>
+                    <div class="history-filters">
+                        <select id="historyStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select id="historyPeriodFilter">
+                            <option value="">All Time</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="history-container" id="historyContainer">
+                    <!-- Booking history will be loaded here -->
+                </div>
+                <div class="empty-state" id="historyEmpty" style="display: none;">
+                    <i class="fas fa-history"></i>
+                    <h3>No booking history</h3>
+                    <p>Your booking history will appear here once you start booking events.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settingsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </h1>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3>Notification Preferences</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="checkmark"></span>
+                                Email Notifications
+                            </label>
+                            <p class="setting-description">Receive email updates about your bookings and new events</p>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="eventReminders" checked>
+                                <span class="checkmark"></span>
+                                Event Reminders
+                            </label>
+                            <p class="setting-description">Get reminded about upcoming events you've booked</p>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="promotionalEmails">
+                                <span class="checkmark"></span>
+                                Promotional Emails
+                            </label>
+                            <p class="setting-description">Receive special offers and event recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Privacy Settings</h3>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="profileVisibility" checked>
+                                <span class="checkmark"></span>
+                                Public Profile
+                            </label>
+                            <p class="setting-description">Allow others to see your public profile information</p>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">
+                                <input type="checkbox" id="dataSharing">
+                                <span class="checkmark"></span>
+                                Data Sharing
+                            </label>
+                            <p class="setting-description">Share anonymized data to improve our services</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Account Actions</h3>
+                        <div class="setting-actions">
+                            <button class="btn btn-secondary" id="changePasswordBtn">
+                                <i class="fas fa-key"></i>
+                                Change Password
+                            </button>
+                            <button class="btn btn-outline" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Export My Data
+                            </button>
+                            <button class="btn btn-outline" id="deleteAccountBtn" style="border-color: var(--error-color); color: var(--error-color);">
+                                <i class="fas fa-trash"></i>
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Page -->
+        <div class="page" id="eventsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-calendar-star"></i>
+                        All Events
+                    </h1>
+                </div>
+                
+                <div class="search-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search for events, artists, venues...">
+                    </div>
+                    <div class="filters">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="music">🎵 Music & Concerts</option>
+                            <option value="sports">⚽ Sports</option>
+                            <option value="arts">🎭 Arts & Theater</option>
+                            <option value="family">👨‍👩‍👧‍👦 Family Events</option>
+                        </select>
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="new-york">🗽 New York</option>
+                            <option value="los-angeles">🌴 Los Angeles</option>
+                            <option value="chicago">🏙️ Chicago</option>
+                            <option value="miami">🏖️ Miami</option>
+                        </select>
+                        <input type="date" id="dateFilter" title="Filter by date">
+                    </div>
+                </div>
+                
+                <div class="events-container">
+                    <div class="loading-skeleton" id="eventsLoading">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                    <div class="events-grid" id="eventsGrid">
+                        <!-- Events will be loaded here -->
+                    </div>
+                    <div class="empty-state" id="eventsEmpty" style="display: none;">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No events found</h3>
+                        <p>Try adjusting your search or filters to discover more events</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Detail Page -->
+        <div class="page" id="eventDetailPage">
+            <div class="container">
+                <button class="btn btn-secondary back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Events
+                </button>
+                <div class="event-detail" id="eventDetail">
+                    <!-- Event details will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div class="page" id="loginPage">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="modal-logo">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="28" fill="#6366f1" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                            <path d="M18 21h24c1.5 0 3 1.5 3 3v12c0 1.5-1.5 3-3 3H18c-1.5 0-3-1.5-3-3V24c0-1.5 1.5-3 3-3z" fill="white" opacity="0.9"/>
+                            <circle cx="24" cy="30" r="2" fill="#6366f1"/>
+                            <circle cx="30" cy="30" r="2" fill="#6366f1"/>
+                            <circle cx="36" cy="30" r="2" fill="#6366f1"/>
+                            <path d="M30 12l-3 9h4l-1 6 3-9h-4l1-6z" fill="white" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h2>
+                        <i class="fas fa-sign-in-alt"></i>
+                        Welcome Back
+                    </h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                    </form>
+                    <p class="auth-switch">
+                        New to BookingTicket? 
+                        <a href="#" data-page="register">Create an account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div class="page" id="registerPage">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="modal-logo">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="30" r="28" fill="#6366f1" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                            <path d="M18 21h24c1.5 0 3 1.5 3 3v12c0 1.5-1.5 3-3 3H18c-1.5 0-3-1.5-3-3V24c0-1.5 1.5-3 3-3z" fill="white" opacity="0.9"/>
+                            <circle cx="24" cy="30" r="2" fill="#6366f1"/>
+                            <circle cx="30" cy="30" r="2" fill="#6366f1"/>
+                            <circle cx="36" cy="30" r="2" fill="#6366f1"/>
+                            <path d="M30 12l-3 9h4l-1 6 3-9h-4l1-6z" fill="white" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h2>
+                        <i class="fas fa-user-plus"></i>
+                        Join BookingTicket
+                    </h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required minlength="6" placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirm Password</label>
+                            <input type="password" id="registerConfirmPassword" required placeholder="Confirm your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </button>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <a href="#" data-page="login">Sign in here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tickets Page -->
+        <div class="page" id="ticketsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-ticket-simple"></i>
+                        My Tickets
+                    </h1>
+                </div>
+                <div class="tickets-container" id="ticketsContainer">
+                    <!-- Tickets will be loaded here -->
+                </div>
+                <div class="empty-state" id="ticketsEmpty" style="display: none;">
+                    <i class="fas fa-ticket-simple"></i>
+                    <h3>No tickets yet</h3>
+                    <p>Start exploring events and book your first ticket!</p>
+                    <button class="btn btn-primary" data-page="events">
+                        <i class="fas fa-rocket"></i>
+                        Discover Events
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Scanner Page -->
+        <div class="page" id="scanPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-qrcode"></i>
+                        QR Code Scanner
+                    </h1>
+                </div>
+                <div class="scanner-container">
+                    <div class="scanner-box">
+                        <video id="qrVideo" autoplay></video>
+                        <div class="scanner-overlay">
+                            <div class="scanner-frame"></div>
+                        </div>
+                    </div>
+                    <div class="scanner-controls">
+                        <button class="btn btn-primary" id="startScanBtn">
+                            <i class="fas fa-camera"></i>
+                            Start Scanning
+                        </button>
+                        <button class="btn btn-secondary" id="stopScanBtn" style="display: none;">
+                            <i class="fas fa-stop"></i>
+                            Stop Scanning
+                        </button>
+                    </div>
+                    <div class="scan-result" id="scanResult" style="display: none;">
+                        <!-- Scan results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Page -->
+        <div class="page" id="calendarPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-calendar-week"></i>
+                        Event Calendar
+                    </h1>
+                    <div class="calendar-controls">
+                        <button class="btn btn-secondary" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h2 id="currentMonth">January 2026</h2>
+                        <button class="btn btn-secondary" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn btn-outline" id="todayBtn">Today</button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                    <div class="calendar-sidebar">
+                        <div class="upcoming-events">
+                            <h3>Upcoming Events</h3>
+                            <div id="upcomingEventsList">
+                                <!-- Upcoming events will be listed here -->
+                            </div>
+                        </div>
+                        <div class="calendar-legend">
+                            <h4>Legend</h4>
+                            <div class="legend-item">
+                                <span class="legend-color booked"></span>
+                                <span>Booked Events</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color wishlist"></span>
+                                <span>Wishlist Events</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color available"></span>
+                                <span>Available Events</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Page -->
+        <div class="page" id="reviewsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-star"></i>
+                        Event Reviews & Ratings
+                    </h1>
+                    <div class="review-filters">
+                        <select id="reviewCategoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="music">Music</option>
+                            <option value="sports">Sports</option>
+                            <option value="arts">Arts</option>
+                            <option value="family">Family</option>
+                        </select>
+                        <select id="reviewRatingFilter">
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="3">3+ Stars</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="reviews-stats">
+                    <div class="stats-overview">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalReviews">0</span>
+                            <span class="stat-label">Total Reviews</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="averageRating">0.0</span>
+                            <span class="stat-label">Average Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="topRatedEvents">0</span>
+                            <span class="stat-label">Top Rated Events</span>
+                        </div>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar" data-rating="5">
+                            <span>5 ⭐</span>
+                            <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                            <span class="count">0</span>
+                        </div>
+                        <div class="rating-bar" data-rating="4">
+                            <span>4 ⭐</span>
+                            <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                            <span class="count">0</span>
+                        </div>
+                        <div class="rating-bar" data-rating="3">
+                            <span>3 ⭐</span>
+                            <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                            <span class="count">0</span>
+                        </div>
+                        <div class="rating-bar" data-rating="2">
+                            <span>2 ⭐</span>
+                            <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                            <span class="count">0</span>
+                        </div>
+                        <div class="rating-bar" data-rating="1">
+                            <span>1 ⭐</span>
+                            <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                            <span class="count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-container" id="reviewsContainer">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rewards Page -->
+        <div class="page" id="rewardsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-trophy"></i>
+                        Loyalty Rewards
+                    </h1>
+                </div>
+                
+                <div class="loyalty-dashboard">
+                    <div class="loyalty-card">
+                        <div class="loyalty-header">
+                            <div class="tier-badge" id="userTier">
+                                <i class="fas fa-medal"></i>
+                                <span>Bronze</span>
+                            </div>
+                            <div class="points-display">
+                                <span class="points-number" id="userPoints">0</span>
+                                <span class="points-label">Points</span>
+                            </div>
+                        </div>
+                        <div class="progress-section">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="tierProgress" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="pointsToNext">500</span> points to <span id="nextTier">Silver</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievements-section">
+                        <h3>Achievements</h3>
+                        <div class="achievements-grid" id="achievementsGrid">
+                            <!-- Achievements will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-section">
+                        <h3>Available Rewards</h3>
+                        <div class="rewards-grid" id="rewardsGrid">
+                            <!-- Rewards will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organizer Dashboard Page -->
+        <div class="page" id="organizerPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-chart-line"></i>
+                        Organizer Dashboard
+                    </h1>
+                    <button class="btn btn-primary" id="createEventBtn">
+                        <i class="fas fa-plus"></i>
+                        Create Event
+                    </button>
+                </div>
+                
+                <div class="organizer-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="organizerEvents">0</h3>
+                            <p>Events Created</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="organizerTicketsSold">0</h3>
+                            <p>Tickets Sold</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="organizerRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="organizerRating">0.0</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="organizer-content">
+                    <div class="events-management">
+                        <h3>My Events</h3>
+                        <div class="events-table" id="organizerEventsTable">
+                            <!-- Events table will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-section">
+                        <h3>Analytics</h3>
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Feed Page -->
+        <div class="page" id="socialPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-users"></i>
+                        Community Feed
+                    </h1>
+                    <button class="btn btn-primary post-btn">
+                        <i class="fas fa-plus"></i>
+                        Share Experience
+                    </button>
+                </div>
+                
+                <div class="social-feed">
+                    <div class="feed-header">
+                        <h3>What's happening in the event community</h3>
+                        <p>Share your experiences, photos, and connect with other event-goers!</p>
+                    </div>
+                    
+                    <div class="social-posts" id="socialPosts">
+                        <!-- Social posts will be loaded here -->
+                    </div>
+                    
+                    <div class="load-more-container" style="text-align: center; margin-top: 2rem;">
+                        <button class="btn btn-outline" id="loadMorePosts">
+                            <i class="fas fa-refresh"></i>
+                            Load More Posts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges & Achievements Page -->
+        <div class="page" id="badgesPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>
+                        <i class="fas fa-medal"></i>
+                        Badges & Achievements
+                    </h1>
+                </div>
+                
+                <div class="badges-dashboard">
+                    <div class="badges-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalBadges">0</h3>
+                                <p>Badges Earned</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="badgePoints">0</h3>
+                                <p>Badge Points</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="badgeRank">#-</h3>
+                                <p>Community Rank</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- Badges will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Footer Top -->
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="25" cy="25" r="23" fill="#6366f1" stroke="white" stroke-width="2"/>
+                            <path d="M15 18h20c1.2 0 2.2 1 2.2 2.2v9.6c0 1.2-1 2.2-2.2 2.2H15c-1.2 0-2.2-1-2.2-2.2v-9.6c0-1.2 1-2.2 2.2-2.2z" fill="white" opacity="0.9"/>
+                            <circle cx="20" cy="25" r="1.5" fill="#6366f1"/>
+                            <circle cx="25" cy="25" r="1.5" fill="#6366f1"/>
+                            <circle cx="30" cy="25" r="1.5" fill="#6366f1"/>
+                            <path d="M25 10l-2.5 7.5h3l-1 5 2.5-7.5h-3l1-5z" fill="white" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <div class="footer-brand-text">
+                        <h3>BookingTicket</h3>
+                        <p>Premium Event Experience</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#" data-page="events">Browse Events</a></li>
+                            <li><a href="#" data-page="calendar">Event Calendar</a></li>
+                            <li><a href="#" data-page="reviews">Reviews & Ratings</a></li>
+                            <li><a href="#" data-page="rewards">Loyalty Program</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>For Organizers</h4>
+                        <ul>
+                            <li><a href="#" data-page="organizer">Organizer Dashboard</a></li>
+                            <li><a href="#">Create Events</a></li>
+                            <li><a href="#">Analytics & Reports</a></li>
+                            <li><a href="#">Marketing Tools</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Support</a></li>
+                            <li><a href="#">Ticket Refunds</a></li>
+                            <li><a href="#">Safety Guidelines</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press & Media</a></li>
+                            <li><a href="#">Partner Program</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get the latest events and exclusive offers delivered to your inbox.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="newsletter-input">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="footer-social">
+                        <h5>Follow Us</h5>
+                        <div class="social-links">
+                            <a href="#" class="social-link" title="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="social-link" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Middle -->
+            <div class="footer-middle">
+                <div class="footer-features">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h5>Secure Payments</h5>
+                            <p>Your transactions are protected with bank-level security</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h5>Mobile Tickets</h5>
+                            <p>Digital tickets with professional barcode system</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <h5>24/7 Support</h5>
+                            <p>Round-the-clock customer service for your peace of mind</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-undo"></i>
+                        <div>
+                            <h5>Easy Refunds</h5>
+                            <p>Hassle-free refund process for cancelled events</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <p>&copy; 2026 BookingTicket. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <span class="separator">•</span>
+                        <a href="#">Terms of Service</a>
+                        <span class="separator">•</span>
+                        <a href="#">Cookie Policy</a>
+                        <span class="separator">•</span>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom-right">
+                    <div class="payment-methods">
+                        <span>Secure payments by</span>
+                        <div class="payment-logos">
+                            <div class="payment-logo">
+                                <i class="fab fa-cc-visa"></i>
+                            </div>
+                            <div class="payment-logo">
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                            <div class="payment-logo">
+                                <i class="fab fa-cc-paypal"></i>
+                            </div>
+                            <div class="payment-logo midtrans">
+                                <span>Midtrans</span>
+                            </div>
+                            <div class="payment-logo xendit">
+                                <span>Xendit</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="language-selector">
+                        <button class="language-btn" id="footerLanguageBtn">
+                            <span>🇺🇸</span>
+                            <span>EN</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown" id="footerLanguageDropdown">
+                            <div class="language-option" data-language="en" data-currency="USD">
+                                <span>🇺🇸</span>
+                                <span>English (USD)</span>
+                            </div>
+                            <div class="language-option" data-language="id" data-currency="IDR">
+                                <span>🇮🇩</span>
+                                <span>Bahasa Indonesia (IDR)</span>
+                            </div>
+                            <div class="language-option" data-language="es" data-currency="EUR">
+                                <span>🇪🇸</span>
+                                <span>Español (EUR)</span>
+                            </div>
+                            <div class="language-option" data-language="fr" data-currency="EUR">
+                                <span>🇫🇷</span>
+                                <span>Français (EUR)</span>
+                            </div>
+                            <div class="language-option" data-language="de" data-currency="EUR">
+                                <span>🇩🇪</span>
+                                <span>Deutsch (EUR)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Tickets</h3>
+                <button class="modal-close" id="closeBookingModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="bookingModalBody">
+                <!-- Booking form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div class="modal" id="ticketModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ticket Details</h3>
+                <button class="modal-close" id="closeTicketModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="ticketModalBody">
+                <!-- Ticket details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="modal-close" id="closeChangePasswordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                        <input type="password" id="confirmNewPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Update Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Event</h3>
+                <button class="modal-close" id="closeShareModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="shareModalBody">
+                <!-- Share content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Rate & Review Event</h3>
+                <button class="modal-close" id="closeReviewModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm" class="booking-form">
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewTitle">Review Title</label>
+                        <input type="text" id="reviewTitle" placeholder="Summarize your experience">
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" rows="4" placeholder="Share your thoughts about this event..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/tickets.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/loyalty.js"></script>
+    <script src="js/organizer.js"></script>
+    <script src="js/advanced-features.js"></script>
+    <script src="js/enhanced-features.js"></script>
+</body>
+</html>
